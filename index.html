@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Handleliste for Brussel-turen.">
+<meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17190F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A7%A5</text></svg>">
+<title>Brussel-handletur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+
+<style>
+  :root {
+    --paper: #F7F6F1;
+    --card: #FFFDF8;
+    --ink: #23261F;
+    --ink-2: #5F6357;
+    --ink-3: #8C9083;
+    --line: #DFDDD2;
+    --line-2: #ECEAE0;
+    --accent: #8C2F39;
+    --accent-ink: #FFFFFF;
+    --accent-wash: #F6EAEA;
+    --ring: #8C2F39;
+
+    --f-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --f-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --f-util: "IBM Plex Sans Condensed", "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17190F;
+      --card: #202219;
+      --ink: #EDEBE0;
+      --ink-2: #A6A899;
+      --ink-3: #7C7F71;
+      --line: #33362B;
+      --line-2: #2A2C22;
+      --accent: #D8737C;
+      --accent-ink: #1B1D14;
+      --accent-wash: #2C2119;
+      --ring: #D8737C;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17190F;
+    --card: #202219;
+    --ink: #EDEBE0;
+    --ink-2: #A6A899;
+    --ink-3: #7C7F71;
+    --line: #33362B;
+    --line-2: #2A2C22;
+    --accent: #D8737C;
+    --accent-ink: #1B1D14;
+    --accent-wash: #2C2119;
+    --ring: #D8737C;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+  }
+
+  /* sticky topp */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-inner {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 0.7rem 1rem 0.6rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .bar h1 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .count {
+    font-family: var(--f-util);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .count b { color: var(--ink); font-weight: 600; }
+  .track { height: 3px; background: var(--line-2); }
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 260ms ease;
+  }
+
+  /* butikk-header */
+  .shop {
+    margin: 1.6rem 0 0;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--f-util);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 0.35rem;
+  }
+  .shop h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .meta {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .meta span { white-space: nowrap; }
+  .dot-sep { color: var(--ink-3); padding: 0 0.35rem; }
+
+  /* seksjon */
+  .sec {
+    padding: 1.35rem 0 0.2rem;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .sec:last-of-type { border-bottom: 0; }
+  .sec-head {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+  }
+  .num {
+    font-family: var(--f-util);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    margin-top: 0.1rem;
+  }
+  .sec h3 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .price {
+    font-family: var(--f-util);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .note {
+    margin: 0.45rem 0 0;
+    grid-column: 2;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  .items {
+    list-style: none;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* avkryssingsrad */
+  .row {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+    min-height: 2.9rem;
+    padding: 0.55rem 0;
+    cursor: pointer;
+    border-top: 1px solid var(--line-2);
+  }
+  .items li:first-child .row { border-top: 0; }
+
+  .row input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  .box {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1.5px solid var(--ink-3);
+    border-radius: 7px;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    margin-top: 0.05rem;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  .box svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    stroke: var(--accent-ink);
+    stroke-width: 2.6;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 140ms ease, transform 140ms ease;
+  }
+  .row input:checked + .box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .row input:checked + .box svg { opacity: 1; transform: scale(1); }
+  .row input:focus-visible + .box {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .label { font-size: 1rem; }
+  .sub {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    margin-top: 0.1rem;
+  }
+  .row input:checked ~ .label {
+    color: var(--ink-3);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .row input:checked ~ .label .sub { color: var(--ink-3); }
+  .row input:checked ~ .label .sw { opacity: 0.35; }
+
+  /* fargeprikker */
+  .sw {
+    display: inline-flex;
+    gap: 0.25rem;
+    vertical-align: -0.12em;
+    margin-right: 0.45rem;
+    transition: opacity 140ms ease;
+  }
+  .sw i {
+    width: 0.72rem;
+    height: 0.72rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+  }
+
+  /* advarsel */
+  .warn {
+    margin: 1.5rem 0 0;
+    padding: 0.95rem 1.05rem;
+    background: var(--accent-wash);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+  }
+  .warn p { margin: 0.4rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
+  .warn .eyebrow { color: var(--accent); }
+
+  /* etterpa-kort */
+  .after { margin-top: 2.4rem; }
+  .after > .eyebrow { margin-bottom: 0.5rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .card h4 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .card .addr {
+    margin: 0.15rem 0 0;
+    font-family: var(--f-util);
+    font-size: 0.84rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-2);
+  }
+  .card p { margin: 0.55rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
+  .card .items { margin-top: 0.5rem; }
+  .opt {
+    margin: 0.6rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line-2);
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .opt strong { color: var(--ink); font-weight: 600; }
+
+  /* bunn */
+  .foot {
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .total {
+    font-family: var(--f-util);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .total b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  button {
+    font-family: var(--f-util);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    min-height: 2.5rem;
+  }
+  button:hover { color: var(--ink); border-color: var(--ink-3); }
+  button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-inner">
+    <h1>Handleliste</h1>
+    <div class="count"><b id="done">0</b> av <span id="total">0</span> gjort</div>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="wrap">
+
+  <div class="shop">
+    <p class="eyebrow">Første stopp</p>
+    <h2>Uniqlo</h2>
+    <p class="meta"><span>Place de la Monnaie 19 (The Mint)</span><span class="dot-sep">·</span><span>man–lør 10–19</span></p>
+    <p class="meta">Gå til herreavdelingen og jobb deg gjennom i denne rekkefølgen.</p>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">1</span>
+      <div>
+        <h3>Extra Fine Merino — genser</h3>
+        <span class="price">€39,90 · kjøp 3</span>
+      </div>
+      <p class="note">Rundhals eller v-hals.</p>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="genser-kamel"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#C19A6B"></i></span>Kamel / beige</span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="genser-oliven"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#5B6236"></i></span>Oliven eller mørk grønn</span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="genser-burgunder"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#6E2639"></i><i style="background:#22304C"></i></span>Burgunder eller navy</span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">2</span>
+      <div>
+        <h3>Extra Fine Merino — turtleneck</h3>
+        <span class="price">€39,90 · kjøp 1–2</span>
+      </div>
+      <p class="note">Du har brun og svart fra før.</p>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="tn-krem"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#EFE6D2"></i></span>Kremhvit / off-white<span class="sub">Den du mangler mest</span></span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="tn-navy"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#22304C"></i><i style="background:#9E5433"></i></span>Navy eller rust<span class="sub">Valgfri</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">3</span>
+      <div>
+        <h3>Smart Ankle Pants / chinos</h3>
+        <span class="price">€39,90 · kjøp 2</span>
+      </div>
+      <p class="note">Prøv begge — de har flere passformer. Velg den som ikke strammer over låret.</p>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="bukse-beige"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#D6C3A0"></i></span>Beige / sand</span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="bukse-oliven"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#5B6236"></i><i style="background:#3C3F44"></i></span>Mørk oliven eller charcoal</span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">4</span>
+      <div>
+        <h3>Skjorter — Super Non-Iron</h3>
+        <span class="price">€39,90 · kjøp 4–5</span>
+      </div>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="skjorte-krem"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#EFE6D2"></i></span>2 × kremhvit / off-white<span class="sub">Ikke knallhvit</span></span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="skjorte-lysebla"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#B7CADB"></i></span>2 × lyseblå</span></label></li>
+      <li><label class="row"><input type="checkbox" data-id="skjorte-stripe"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#9FB2C4"></i></span>1 × dus blå eller fin, subtil stripe</span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">5</span>
+      <div>
+        <h3>Sokker</h3>
+        <span class="price">3-pk ca. €12,90</span>
+      </div>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="sokker"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#22304C"></i><i style="background:#3C3F44"></i><i style="background:#4A3628"></i></span>2–3 pakker, lange<span class="sub">Navy / charcoal / mørkebrun</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">6</span>
+      <div>
+        <h3>Undertrøyer — Supima eller AIRism</h3>
+        <span class="price">ca. €19,90</span>
+      </div>
+    </div>
+    <ul class="items">
+      <li><label class="row"><input type="checkbox" data-id="undertroyer"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#F4F4F1"></i><i style="background:#9A9A93"></i></span>3 stk., hvit eller grå</span></label></li>
+    </ul>
+  </section>
+
+  <div class="warn">
+    <p class="eyebrow">Unngå i butikken</p>
+    <p>Knallhvitt, rein svart inntil ansiktet, kald isblå, alt i kald grå.</p>
+    <p>Ta plagget opp mot ansiktet i speilet — hvis huden ser blek eller rødflammet ut, legg det tilbake.</p>
+  </div>
+
+  <div class="after">
+    <p class="eyebrow">Etterpå — det Uniqlo ikke har</p>
+
+    <div class="card">
+      <h4>Kontorveske / laptopbag</h4>
+      <p class="addr">Arket, Avenue Louise 30 · Massimo Dutti, Avenue Louise 20</p>
+      <p>Velg brun skinn (matcher beltene og de brune skoene som kommer), plass til 15 tommer, og en skulderstropp du faktisk vil bruke.</p>
+      <p class="opt"><strong>Arket</strong> — enkel skinn- eller canvasveske, €80–150. Best kvalitet i prisklassen.</p>
+      <p class="opt"><strong>Massimo Dutti</strong> — brun skinn briefcase, €130–200. Mest «EU-korridor».</p>
+      <ul class="items">
+        <li><label class="row"><input type="checkbox" data-id="veske"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#6B4A2F"></i></span>Veske kjøpt</span></label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>Mørkebrune sko</h4>
+      <p class="addr">Massimo Dutti (samme tur) eller Torfs</p>
+      <p>€120–200. Derby eller oxford, mørkebrun.</p>
+      <ul class="items">
+        <li><label class="row"><input type="checkbox" data-id="sko"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label"><span class="sw"><i style="background:#4A3628"></i></span>Sko kjøpt</span></label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>Paraply</h4>
+      <p class="addr">Hema, Rue Neuve</p>
+      <p>€15–25. Ta en ordentlig.</p>
+      <ul class="items">
+        <li><label class="row"><input type="checkbox" data-id="paraply"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg></span><span class="label">Paraply kjøpt</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="total">Uniqlo-regning: <b>ca. €400–460</b></p>
+    <button id="reset" type="button">Nullstill</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = "brussel-handletur-v1";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".row input"));
+    var doneEl = document.getElementById("done");
+    var totalEl = document.getElementById("total");
+    var fill = document.getElementById("fill");
+
+    totalEl.textContent = boxes.length;
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function save() {
+      try {
+        var state = {};
+        boxes.forEach(function (b) {
+          if (b.checked) state[b.dataset.id] = 1;
+        });
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) {
+        /* privat modus e.l. - lista virker fortsatt */
+      }
+    }
+
+    function render() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      doneEl.textContent = n;
+      fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    }
+
+    var saved = load();
+    boxes.forEach(function (b) {
+      if (saved && saved[b.dataset.id]) b.checked = true;
+      b.addEventListener("change", function () { save(); render(); });
+    });
+    render();
+
+    document.getElementById("reset").addEventListener("click", function () {
+      if (!window.confirm("Fjerne alle kryss?")) return;
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+      render();
+    });
+  })();
+</script>
+</body>
+</html>
